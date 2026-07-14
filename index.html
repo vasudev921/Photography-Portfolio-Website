@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f0d0b" />
+  <meta name="description" content="Lumière Studio — award-winning photography portfolio. Book premium studio spaces, browse the gallery, and reserve your session with real-time availability." />
+  <title>Lumière — Photography Studio & Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- Progress bar -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Custom cursor -->
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
+  <!-- Preloader -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader__inner">
+      <span class="preloader__word">LUMIÈRE</span>
+      <div class="preloader__bar"><span></span></div>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <header class="nav" id="nav">
+    <div class="nav__inner">
+      <a href="#home" class="nav__logo" aria-label="Lumière home">
+        <span class="nav__logo-mark">◐</span> Lumière
+      </a>
+      <nav class="nav__links" id="navLinks" aria-label="Primary">
+        <a href="#work" class="nav__link">Work</a>
+        <a href="#studios" class="nav__link">Studios</a>
+        <a href="#booking" class="nav__link">Booking</a>
+        <a href="#about" class="nav__link">About</a>
+        <a href="#contact" class="nav__link">Contact</a>
+        <a href="#booking" class="btn btn--sm nav__cta">Book a session</a>
+      </nav>
+      <button class="nav__toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" id="home">
+      <div class="hero__bg" style="background-image:url('/images/hero.png')"></div>
+      <div class="hero__overlay"></div>
+      <div class="hero__content">
+        <p class="hero__eyebrow reveal" data-reveal>Award-winning visual storytelling</p>
+        <h1 class="hero__title">
+          <span class="reveal-line"><span data-reveal>Framing light,</span></span>
+          <span class="reveal-line"><span data-reveal>capturing</span></span>
+          <span class="reveal-line"><span data-reveal><em>emotion.</em></span></span>
+        </h1>
+        <p class="hero__sub reveal" data-reveal>
+          A boutique photography studio crafting timeless portraits, weddings, and editorial stories. Choose your space and book in seconds.
+        </p>
+        <div class="hero__actions reveal" data-reveal>
+          <a href="#booking" class="btn btn--primary">Reserve a studio</a>
+          <a href="#work" class="btn btn--ghost">View portfolio</a>
+        </div>
+        <div class="hero__stats reveal" data-reveal>
+          <div class="stat"><span class="stat__num" data-count="1200">0</span><span class="stat__label">Sessions shot</span></div>
+          <div class="stat"><span class="stat__num" data-count="15">0</span><span class="stat__label">Years experience</span></div>
+          <div class="stat"><span class="stat__num" data-count="48">0</span><span class="stat__label">Awards won</span></div>
+        </div>
+      </div>
+      <a href="#work" class="hero__scroll" aria-label="Scroll down">
+        <span class="hero__scroll-line"></span>Scroll
+      </a>
+    </section>
+
+    <!-- Marquee -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>Portraits ✦ Weddings ✦ Editorial ✦ Product ✦ Events ✦ Fashion ✦ Landscape ✦</span>
+        <span>Portraits ✦ Weddings ✦ Editorial ✦ Product ✦ Events ✦ Fashion ✦ Landscape ✦</span>
+      </div>
+    </div>
+
+    <!-- Portfolio / Work -->
+    <section class="section work" id="work">
+      <div class="section__head">
+        <p class="section__eyebrow" data-reveal>Selected Work</p>
+        <h2 class="section__title" data-reveal>A gallery of moments</h2>
+        <p class="section__lead" data-reveal>Explore a curated collection across genres. Filter to find the style that speaks to you.</p>
+      </div>
+
+      <div class="filters" id="filters" role="tablist" aria-label="Portfolio filters">
+        <button class="filter is-active" data-filter="all" role="tab">All</button>
+        <button class="filter" data-filter="portrait" role="tab">Portrait</button>
+        <button class="filter" data-filter="wedding" role="tab">Wedding</button>
+        <button class="filter" data-filter="editorial" role="tab">Editorial</button>
+        <button class="filter" data-filter="product" role="tab">Product</button>
+        <button class="filter" data-filter="event" role="tab">Event</button>
+      </div>
+
+      <div class="gallery" id="gallery"></div>
+    </section>
+
+    <!-- Studios / Room selection -->
+    <section class="section studios" id="studios">
+      <div class="section__head">
+        <p class="section__eyebrow" data-reveal>Our Spaces</p>
+        <h2 class="section__title" data-reveal>Select your studio</h2>
+        <p class="section__lead" data-reveal>Three distinct rooms, each with its own character. Pick one to begin your booking.</p>
+      </div>
+      <div class="rooms" id="rooms"></div>
+    </section>
+
+    <!-- Booking -->
+    <section class="section booking" id="booking">
+      <div class="section__head">
+        <p class="section__eyebrow" data-reveal>Reserve Your Date</p>
+        <h2 class="section__title" data-reveal>Availability &amp; booking</h2>
+        <p class="section__lead" data-reveal>Check the live calendar, pick a time slot, and confirm in a few steps.</p>
+      </div>
+
+      <div class="booking__grid">
+        <!-- Calendar -->
+        <div class="calendar" id="calendar">
+          <div class="calendar__head">
+            <button class="calendar__nav" id="prevMonth" aria-label="Previous month">‹</button>
+            <h3 class="calendar__month" id="calMonth">Month</h3>
+            <button class="calendar__nav" id="nextMonth" aria-label="Next month">›</button>
+          </div>
+          <div class="calendar__weekdays">
+            <span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
+          </div>
+          <div class="calendar__days" id="calDays"></div>
+          <div class="calendar__legend">
+            <span><i class="dot dot--free"></i>Available</span>
+            <span><i class="dot dot--few"></i>Limited</span>
+            <span><i class="dot dot--full"></i>Booked</span>
+          </div>
+        </div>
+
+        <!-- Booking form -->
+        <form class="book-form" id="bookForm" novalidate>
+          <div class="book-form__summary" id="bookSummary">
+            <div class="summary-row"><span>Studio</span><strong id="sumStudio">—</strong></div>
+            <div class="summary-row"><span>Date</span><strong id="sumDate">—</strong></div>
+            <div class="summary-row"><span>Time</span><strong id="sumTime">—</strong></div>
+            <div class="summary-row summary-row--total"><span>Est. total</span><strong id="sumTotal">$0</strong></div>
+          </div>
+
+          <div class="field">
+            <label>Time slot</label>
+            <div class="slots" id="slots"><p class="slots__hint">Select a date to see available times.</p></div>
+          </div>
+
+          <div class="field">
+            <label for="fName">Full name</label>
+            <input type="text" id="fName" name="name" placeholder="Jane Doe" required />
+            <span class="field__error" data-error></span>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="fEmail">Email</label>
+              <input type="email" id="fEmail" name="email" placeholder="jane@email.com" required />
+              <span class="field__error" data-error></span>
+            </div>
+            <div class="field">
+              <label for="fPhone">Phone</label>
+              <input type="tel" id="fPhone" name="phone" placeholder="+1 555 000 0000" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="fType">Session type</label>
+            <select id="fType" name="type">
+              <option value="Portrait">Portrait</option>
+              <option value="Wedding">Wedding</option>
+              <option value="Editorial">Editorial</option>
+              <option value="Product">Product</option>
+              <option value="Event">Event</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="fNotes">Notes (optional)</label>
+            <textarea id="fNotes" name="notes" rows="3" placeholder="Tell us about your vision…"></textarea>
+          </div>
+          <button type="submit" class="btn btn--primary btn--full" id="bookSubmit">Confirm booking</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="section about" id="about">
+      <div class="about__media" data-reveal>
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ2uM2rWpezEqZ5smKq1PjW27Ju59xR_Vm9662IZwJC1w&s=10" alt="Portrait of the lead photographer holding a camera" loading="lazy" />
+        <div class="about__badge">15+ yrs</div>
+      </div>
+      <div class="about__content">
+        <p class="section__eyebrow" data-reveal>About the studio</p>
+        <h2 class="section__title" data-reveal>Where craft meets emotion</h2>
+        <p data-reveal>Lumière was founded on a simple belief: that a photograph should feel like a memory you can hold. For over fifteen years we've partnered with couples, brands, and artists to create imagery that lasts a lifetime.</p>
+        <p data-reveal>Our team blends technical mastery with genuine curiosity — every frame is intentional, every session a collaboration.</p>
+        <div class="about__skills" data-reveal>
+          <div class="skill"><span>Lighting design</span><i><b style="width:95%"></b></i></div>
+          <div class="skill"><span>Retouching</span><i><b style="width:90%"></b></i></div>
+          <div class="skill"><span>Direction</span><i><b style="width:88%"></b></i></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section testimonials">
+      <div class="section__head">
+        <p class="section__eyebrow" data-reveal>Kind Words</p>
+        <h2 class="section__title" data-reveal>Loved by our clients</h2>
+      </div>
+      <div class="tcarousel" id="tcarousel">
+        <div class="tcarousel__track" id="ttrack"></div>
+        <div class="tcarousel__dots" id="tdots"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Contact / Footer -->
+  <footer class="footer" id="contact">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a href="#home" class="nav__logo"><span class="nav__logo-mark">◐</span> Lumière</a>
+        <p>Framing light, capturing emotion. Boutique photography studio available for bookings worldwide.</p>
+      </div>
+      <div class="footer__col">
+        <h4>Explore</h4>
+        <a href="#work">Portfolio</a>
+        <a href="#studios">Studios</a>
+        <a href="#booking">Booking</a>
+        <a href="#about">About</a>
+      </div>
+      <div class="footer__col">
+        <h4>Contact</h4>
+        <a href="mailto:hello@lumiere.studio">hello@lumiere.studio</a>
+        <a href="tel:+15550000000">+1 555 000 0000</a>
+        <p>24 Aperture Lane, New York</p>
+      </div>
+      <div class="footer__col">
+        <h4>Follow</h4>
+        <a href="#">Instagram</a>
+        <a href="#">Behance</a>
+        <a href="#">Pinterest</a>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© <span id="year"></span> Lumière Studio. All rights reserved.</span>
+      <span>Crafted with light ✦</span>
+    </div>
+  </footer>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Booking confirmation modal -->
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="modal__backdrop" data-close></div>
+    <div class="modal__card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal__check">✓</div>
+      <h3 id="modalTitle">Booking confirmed!</h3>
+      <p id="modalBody">We've reserved your session.</p>
+      <button class="btn btn--primary" data-close>Done</button>
+    </div>
+  </div>
+
+  <script type="module" src="/script.js"></script>
+</body>
+</html>
